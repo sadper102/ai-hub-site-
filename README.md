@@ -6,9 +6,14 @@
 ## ไฟล์
 - `data.json` บทความ เครื่องมือ prompt และหมวดทั้งหมด
 - `render.js` ตัวสร้างหน้า HTML จาก data.json
-- `local-render.cjs` สั่ง build: `node local-render.cjs dist` แล้ว `cp -r support dist/`
+- `local-render.cjs` สั่ง build: `node local-render.cjs dist` แล้ว `cp -r public/. dist/`
 - `site.css`, `site.js` หน้าตาเว็บ ปุ่มก๊อป กล่องสนับสนุน และคลิปตัวอย่างจาก YouTube
-- `support/promptpay-qr.png` QR พร้อมเพย์ (ตัดจากรูปของเจ้าของเพจ ห้ามสร้าง QR ใหม่เอง)
+- `public/` ไฟล์ที่ copy ไปตรงๆ: `og.png` รูปตอนแชร์ลิงก์, `logo.png`, `support/promptpay-qr.png` QR พร้อมเพย์ (ตัดจากรูปของเจ้าของเพจ ห้ามสร้าง QR ใหม่เอง)
+
+## SEO
+- ทุกหน้ามี title, description, canonical, Open Graph, Twitter card และรูปแชร์ `og.png`
+- JSON-LD: WebSite + Organization ที่หน้าแรก, Article + BreadcrumbList ที่บทความ, BreadcrumbList ที่หน้าเครื่องมือ
+- Google Search Console: ใส่โค้ดยืนยันใน `data.json` ช่อง `gsc` (เฉพาะค่า content ของ meta tag) แล้ว push
 
 ## ขึ้นเว็บอัตโนมัติ
 push เข้า `main` แล้ว GitHub Actions จะ build และ deploy ให้เอง (`.github/workflows/deploy.yml`)

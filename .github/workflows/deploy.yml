@@ -22,7 +22,7 @@ jobs:
       - name: Build site
         run: |
           node local-render.cjs dist
-          cp -r support dist/
+          cp -r public/. dist/
           ls dist | head -50
 
       - name: Check token
