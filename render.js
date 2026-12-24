@@ -9,7 +9,7 @@ if(l.startsWith('```')){let b=[];i++;while(i<L.length&&!L[i].startsWith('```'))b
 let m=l.match(/^(#{2,3}) (.*)/);if(m){h+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`;i++;continue}
 if(/^- /.test(l)){h+='<ul>';while(i<L.length&&/^- /.test(L[i]))h+='<li>'+inl(L[i++].slice(2))+'</li>';h+='</ul>';continue}
 if(/^\d+\. /.test(l)){h+='<ol>';while(i<L.length&&/^\d+\. /.test(L[i]))h+='<li>'+inl(L[i++].replace(/^\d+\. /,''))+'</li>';h+='</ol>';continue}
-m=l.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);if(m){h+=`<figure class="pic"><img src="${E(m[2])}" alt="${E(m[1])}" loading="lazy"></figure>`;i++;continue}
+m=l.match(/^!\[([^\]]*)\]\((\S+) =(\d+)x(\d+)\)$/);if(m){h+=`<figure class="pic"><img src="${E(m[2])}" alt="${E(m[1])}" width="${m[3]}" height="${m[4]}"></figure>`;i++;continue}
 let p=[];while(i<L.length&&L[i].trim()&&!/^(#|- |\d+\. |```)/.test(L[i]))p.push(L[i++]);h+='<p>'+inl(p.join(' '))+'</p>'}return h},
 logo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#e8622c"/><polygon points="31,8 16,31 27,31 23,48 40,23 29,23" fill="#fffcf5"/></svg>`,
 page=(p,title,desc,body,op={})=>{if(!want(p))return;const f=title?`${title} | ${B}`:`${B} | ทำเกม ทำแอป ทำคลิปด้วย AI แม้เขียนโค้ดไม่เป็น`,d=desc||'สอนใช้ AI ทำเกม ทำแอป ทำเว็บ และทำคลิป แบบทำตามได้จริง ภาษาไทย บอกตรงๆ ว่าเครื่องมือไหนฟรี ตัวไหนเสียเงิน',u=S+(p.endsWith('index.html')?p.slice(0,-10):p);
