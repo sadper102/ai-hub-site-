@@ -68,3 +68,11 @@ footer.site{border-top:2px solid var(--ink);padding:24px 0 40px;color:var(--sub)
 .clip .yt:hover .play{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
 .clip figcaption{margin-top:8px;font-weight:600}
 .clip figcaption .meta{font-weight:400}
+
+.games{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.game img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px;margin-bottom:12px}
+.game .act{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.follow{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.follow p{margin:0}
+.pic{margin:1.4em 0}
+.pic img{display:block;max-width:100%;height:auto;border:2px solid var(--ink);border-radius:12px}
