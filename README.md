@@ -5,10 +5,17 @@
 
 ## ไฟล์
 - `data.json` บทความ เครื่องมือ prompt และหมวดทั้งหมด
+- `content/` บทความและการ์ดเกมที่เพิ่มทีหลัง ไฟล์ละเรื่อง build จะรวมกับ data.json ให้เอง
 - `render.js` ตัวสร้างหน้า HTML จาก data.json
 - `local-render.cjs` สั่ง build: `node local-render.cjs dist` แล้ว `cp -r public/. dist/`
 - `site.css`, `site.js` หน้าตาเว็บ ปุ่มก๊อป กล่องสนับสนุน และคลิปตัวอย่างจาก YouTube
 - `public/` ไฟล์ที่ copy ไปตรงๆ: `og.png` รูปตอนแชร์ลิงก์, `logo.png`, `support/promptpay-qr.png` QR พร้อมเพย์ (ตัดจากรูปของเจ้าของเพจ ห้ามสร้าง QR ใหม่เอง)
+
+## เพิ่มบทความหรือเกม
+- บทความ: สร้าง `content/articles/<slug>.md` (ชื่อไฟล์คือที่อยู่หน้าเว็บ) ใส่ title, summary, cat, tools, updated, order ระหว่างเส้น `---` ด้านบน แล้วเขียนเนื้อต่อด้านล่าง ดูไฟล์ที่มีอยู่เป็นตัวอย่าง
+- การ์ดเกมหน้าแรก: สร้าง `content/games/<ชื่อ>.json` มี name, desc, img, alt, url (มีบทความด้วยก็ใส่ read กับ readText)
+- รูปวางใน `public/img/` เรียกแบบ `![คำอธิบายรูป](/img/ชื่อ.webp =กว้างxสูง)` เว้นบรรทัดว่างก่อนรูป
+- ลืมช่อง ใส่หมวดหรือเครื่องมือที่ไม่มี หรือชื่อซ้ำ build จะหยุดและบอกว่าไฟล์ไหน
 
 ## SEO
 - ทุกหน้ามี title, description, canonical, Open Graph, Twitter card และรูปแชร์ `og.png`
