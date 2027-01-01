@@ -4,6 +4,7 @@ const dir=__dirname, out=process.argv[2]||path.join(dir,'dist');
 eval(fs.readFileSync(path.join(dir,'render.js'),'utf8')+';global.R=R');
 const D=JSON.parse(fs.readFileSync(path.join(dir,'data.json'),'utf8'));
 D.gamePage=JSON.parse(fs.readFileSync(path.join(dir,'games.json'),'utf8')); // หน้า /games/
+const arc=path.join(dir,'content/arcade.html');D.arcade=fs.existsSync(arc)?fs.readFileSync(arc,'utf8'):''; // โซนอาร์เคดบนสุดของหน้า /games/ ลบไฟล์นี้คือปิดโซน
 
 // content/articles/<slug>.md and content/games/<name>.json are merged into data.json here.
 // Anything wrong in them stops the build and names the file.

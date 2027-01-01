@@ -8,6 +8,7 @@
 - `content/` บทความและการ์ดเกมที่เพิ่มทีหลัง ไฟล์ละเรื่อง build จะรวมกับ data.json ให้เอง
 - `render.js` ตัวสร้างหน้า HTML จาก data.json
 - `games.json` เกมในหน้า `/games/` ช่อง `read` ใส่ได้หลายบทความ ใช้อันแรกที่มีบนเว็บ
+- `content/arcade.html` โซนอาร์เคดบนสุดของหน้า `/games/` ใช้คู่กับ `public/arcade.css` และ `public/arcade.js` ลบไฟล์นี้คือปิดโซน เกมในโซนจะไม่ขึ้นซ้ำในรายการด้านล่าง ต้นฉบับอยู่ที่ `game-arcade/play`
 - `local-render.cjs` สั่ง build: `node local-render.cjs dist` แล้ว `cp -r public/. dist/`
 - `site.css`, `site.js` หน้าตาเว็บ ปุ่มก๊อป กล่องสนับสนุน และคลิปตัวอย่างจาก YouTube
 - `public/` ไฟล์ที่ copy ไปตรงๆ: `og.png` รูปตอนแชร์ลิงก์, `logo.png`, `support/promptpay-qr.png` QR พร้อมเพย์ (ตัดจากรูปของเจ้าของเพจ ห้ามสร้าง QR ใหม่เอง)
